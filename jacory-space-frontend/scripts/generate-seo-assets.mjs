@@ -9,12 +9,7 @@ const blogDir = join(appDir, 'src', 'content', 'blog')
 const siteUrl = 'https://jacoryspace.top'
 
 const staticPaths = [
-  '/',
-  '/tools',
-  '/tools/media-parser',
-  '/tools/minecraft-skin-editor',
   '/blog',
-  '/about',
 ]
 
 const xmlEscape = (value) => value.replace(/[<>&'\"]/g, (character) => ({

@@ -4,9 +4,9 @@
     <section class="page-gutter pt-20 md:pt-24">
       <div class="page-frame">
         <div class="reveal blog-reveal flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pb-0 md:gap-x-6 md:pb-4">
-          <span class="min-w-0 break-words font-mono text-xs tracking-[0.16em] text-blue">{{ t('blog.fieldNotes.journalLabel') }}</span>
+          <span class="min-w-0 break-words font-mono text-xs tracking-[0.16em] text-accent-text">{{ t('blog.fieldNotes.journalLabel') }}</span>
           <span class="inline-flex min-w-0 items-center gap-3 break-words text-right font-mono text-xs font-medium uppercase leading-[1.2] tracking-[0.18em] text-muted-foreground">
-            <span class="h-2 w-2 shrink-0 rounded-full bg-blue" aria-hidden="true"></span>
+            <span class="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
             {{ t('blog.fieldNotes.archiveOpen', { count: entryCount }) }}
           </span>
         </div>
@@ -15,10 +15,10 @@
           <h1
             class="min-w-0 max-w-4xl break-words text-balance font-sans text-5xl font-medium leading-[0.98] tracking-tight text-foreground md:text-7xl"
           >
-            {{ t('blog.fieldNotes.titleLead') }}<span class="italic text-blue">{{ t('blog.fieldNotes.titleAccent') }}</span>
+            {{ t('blog.fieldNotes.titleLead') }}<span class="italic text-accent-text">{{ t('blog.fieldNotes.titleAccent') }}</span>
           </h1>
           <div class="min-w-0 max-w-2xl space-y-2 text-sm leading-relaxed text-muted-foreground lg:max-w-md">
-            <p class="font-mono text-xs uppercase tracking-[0.12em] text-blue">{{ t('blog.fieldNotes.subtitleLead') }}</p>
+            <p class="font-mono text-xs uppercase tracking-[0.12em] text-accent-text">{{ t('blog.fieldNotes.subtitleLead') }}</p>
             <p class="text-pretty">{{ t('blog.fieldNotes.subtitleBody') }}</p>
           </div>
         </div>
@@ -40,8 +40,8 @@
             class="group relative grid min-w-0 overflow-hidden border-y border-line py-4 transition-colors duration-300 hover:border-line-strong md:py-6 lg:grid-cols-[minmax(9rem,10rem)_1px_minmax(0,1fr)] lg:gap-x-8 lg:py-8"
           >
             <div class="relative z-10 hidden min-w-0 flex-col pb-10 max-lg:pb-5 md:flex lg:pb-0 lg:pr-8">
-              <span class="inline-flex items-center gap-3 font-mono text-xs font-medium uppercase leading-[1.2] tracking-[0.18em] text-blue">
-                <span class="h-2 w-2 shrink-0 rounded-full bg-blue" aria-hidden="true"></span>
+              <span class="inline-flex items-center gap-3 font-mono text-xs font-medium uppercase leading-[1.2] tracking-[0.18em] text-accent-text">
+                <span class="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
                 {{ lead.no.replace('№ ', 'NO. ') }}
               </span>
 
@@ -86,14 +86,14 @@
             <div class="relative z-10 min-w-0 pt-0 md:pt-5 lg:pt-0">
               <div class="md:hidden">
                 <div class="flex items-center justify-between gap-3 font-mono text-xs leading-normal">
-                  <span class="inline-flex shrink-0 items-center gap-2 text-blue"><span>{{ t('interface.blog.latest') }}</span><span>{{ lead.no }}</span></span>
+                  <span class="inline-flex shrink-0 items-center gap-2 text-accent-text"><span>{{ t('interface.blog.latest') }}</span><span>{{ lead.no }}</span></span>
                 </div>
               </div>
               <div class="hidden font-mono text-xs font-medium uppercase leading-[1.2] tracking-[0.24em] text-haze md:block">
                 {{ t('interface.blog.latest') }}
               </div>
               <h2
-                class="mt-3 max-w-5xl break-words text-balance font-sans text-xl font-medium leading-snug tracking-tight text-foreground transition-all duration-500 ease-out group-hover:text-blue md:mt-5 md:text-4xl md:leading-[1.08] sm:group-hover:translate-x-1 lg:mt-10 lg:text-5xl"
+                class="mt-3 max-w-5xl break-words text-balance font-sans text-xl font-medium leading-snug tracking-tight text-foreground transition-all duration-500 ease-out group-hover:text-accent-text md:mt-5 md:text-4xl md:leading-[1.08] sm:group-hover:translate-x-1 lg:mt-10 lg:text-5xl"
               >
                 {{ lead.title }}
               </h2>
@@ -105,7 +105,7 @@
                 <span>{{ lead.cat }}</span><span v-if="lead.topic">{{ lead.topic }}</span><span aria-hidden="true">·</span><span>{{ lead.date }}</span><span aria-hidden="true">·</span><span>{{ lead.read }}</span>
               </div>
               <span
-                class="inline-flex shrink-0 items-center gap-2 border-b border-blue pb-1 font-mono text-xs tracking-[0.14em] text-blue transition-colors md:gap-4 md:pb-2"
+                class="inline-flex shrink-0 items-center gap-2 border-b border-accent pb-1 font-mono text-xs tracking-[0.14em] text-accent-text transition-colors md:gap-4 md:pb-2"
               >
                 {{ t('blog.fieldNotes.readEntry') }}
                 <span class="transition-transform duration-500 ease-out group-hover:translate-x-1">↗</span>
@@ -116,7 +116,7 @@
             <div class="pointer-events-none absolute right-10 top-1/2 hidden -translate-y-1/2 select-none font-mono text-7xl font-medium leading-none tracking-tight text-foreground opacity-[0.035] md:block lg:text-8xl">
               {{ lead.no.replace('№ ', '') }}
             </div>
-            <span class="pointer-events-none absolute right-10 top-1/2 hidden h-0.5 w-20 -translate-y-20 bg-blue md:block" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute right-10 top-1/2 hidden h-0.5 w-20 -translate-y-20 bg-accent md:block" aria-hidden="true"></span>
           </RouterLink>
         </div>
       </div>
@@ -130,7 +130,7 @@
           </span>
           <button type="button" class="inline-flex min-h-11 shrink-0 items-center gap-2 font-mono text-xs text-muted-foreground md:hidden" :aria-expanded="filtersExpanded" aria-controls="blog-archive-filters" @click="filtersExpanded = !filtersExpanded">
             <ListFilter class="h-3.5 w-3.5" aria-hidden="true" />{{ t('blog.fieldNotes.filterLabel') }}
-            <span v-if="activeCategoryFilter !== 'all' || activeTopicFilter !== 'all' || activeYearFilter !== 'all'" class="h-1 w-1 rounded-full bg-blue" aria-hidden="true" />
+            <span v-if="activeCategoryFilter !== 'all' || activeTopicFilter !== 'all' || activeYearFilter !== 'all'" class="h-1 w-1 rounded-full bg-accent" aria-hidden="true" />
             <ChevronDown class="h-3.5 w-3.5" :class="filtersExpanded ? 'rotate-180' : ''" aria-hidden="true" />
           </button>
           <div id="blog-archive-filters" class="min-w-0 basis-full grid-cols-3 items-center gap-3 md:flex md:basis-auto md:flex-wrap md:gap-x-4 md:gap-y-3" :class="filtersExpanded ? 'grid pb-3 md:pb-0' : 'hidden'" :aria-label="t('blog.fieldNotes.filterAria')">
@@ -179,18 +179,18 @@
             >
               <div class="md:hidden">
                 <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 font-mono text-xs leading-normal text-muted-foreground">
-                  <span class="mr-1 text-blue">{{ entry.no }}</span><span>{{ entry.cat }}</span><template v-if="entry.topic"><span aria-hidden="true">·</span><span>{{ entry.topic }}</span></template><span aria-hidden="true">·</span><span>{{ entry.date }}</span><span aria-hidden="true">·</span><span>{{ entry.read }}</span>
+                  <span class="mr-1 text-accent-text">{{ entry.no }}</span><span>{{ entry.cat }}</span><template v-if="entry.topic"><span aria-hidden="true">·</span><span>{{ entry.topic }}</span></template><span aria-hidden="true">·</span><span>{{ entry.date }}</span><span aria-hidden="true">·</span><span>{{ entry.read }}</span>
                 </div>
                 <div class="mt-2 flex items-start justify-between gap-3">
-                  <span class="min-w-0 flex-1 break-words font-sans text-base font-medium leading-6 tracking-tight text-foreground group-hover:text-blue group-focus-visible:text-blue">{{ entry.title }}</span>
+                  <span class="min-w-0 flex-1 break-words font-sans text-base font-medium leading-6 tracking-tight text-foreground group-hover:text-accent-text group-focus-visible:text-accent-text">{{ entry.title }}</span>
                   <span class="shrink-0 pt-0.5 text-sm text-muted-foreground" aria-hidden="true">↗</span>
                 </div>
               </div>
-              <span class="hidden font-mono text-xs text-blue md:block md:col-span-2">
+              <span class="hidden font-mono text-xs text-accent-text md:block md:col-span-2">
                 {{ entry.no }}
               </span>
               <span
-                class="hidden min-w-0 break-words text-balance text-base font-medium tracking-tight text-foreground transition-all duration-300 group-hover:text-blue group-focus-visible:text-blue sm:group-hover:translate-x-1 sm:group-focus-visible:translate-x-1 md:block md:col-span-6 md:text-lg"
+                class="hidden min-w-0 break-words text-balance text-base font-medium tracking-tight text-foreground transition-all duration-300 group-hover:text-accent-text group-focus-visible:text-accent-text sm:group-hover:translate-x-1 sm:group-focus-visible:translate-x-1 md:block md:col-span-6 md:text-lg"
               >
                 {{ entry.title }}
               </span>
@@ -211,7 +211,7 @@
                 {{ entry.date }}
               </span>
               <span
-                class="hidden text-right font-mono text-sm text-muted-foreground transition-all duration-300 group-hover:text-blue group-focus-visible:text-blue sm:group-hover:translate-x-1 sm:group-focus-visible:translate-x-1 md:block md:col-span-1"
+                class="hidden text-right font-mono text-sm text-muted-foreground transition-all duration-300 group-hover:text-accent-text group-focus-visible:text-accent-text sm:group-hover:translate-x-1 sm:group-focus-visible:translate-x-1 md:block md:col-span-1"
               >
                 ↗
               </span>

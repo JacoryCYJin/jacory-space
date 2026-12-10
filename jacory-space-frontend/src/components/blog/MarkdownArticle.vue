@@ -4,7 +4,7 @@ import { ChevronDown } from 'lucide-vue-next'
 import { MarkerHighlighter } from 'markerhighlight'
 
 const LINK_CLASS =
-  'article-link break-words text-blue no-underline'
+  'article-link break-words text-accent-text no-underline'
 const INLINE_CODE_CLASS =
   'break-words rounded-sm border border-line bg-card px-1.5 py-0.5 font-mono text-sm text-foreground'
 const META_LABEL_CLASS =
@@ -192,14 +192,14 @@ function renderLinkMention(token) {
       target: '_blank',
       rel: 'noopener noreferrer',
       class:
-        'inline-flex max-w-full items-center gap-2 align-middle text-foreground transition-colors hover:text-blue',
+        'inline-flex max-w-full items-center gap-2 align-middle text-foreground transition-colors hover:text-accent-text',
     },
     [
       h(
         'span',
         {
           class:
-            'inline-flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden bg-card font-mono text-xs leading-none text-blue',
+            'inline-flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden bg-card font-mono text-xs leading-none text-accent-text',
           'aria-hidden': 'true',
         },
         favicon
@@ -229,14 +229,14 @@ function renderPostMention(token) {
     {
       href,
       class:
-        'inline-flex max-w-full items-center gap-2 align-middle text-foreground transition-colors hover:text-blue',
+        'inline-flex max-w-full items-center gap-2 align-middle text-foreground transition-colors hover:text-accent-text',
     },
     [
       h(
         'span',
         {
           class:
-            'inline-flex h-5 min-w-5 shrink-0 items-center justify-center border border-line bg-card px-1 font-mono text-xs leading-none text-blue',
+            'inline-flex h-5 min-w-5 shrink-0 items-center justify-center border border-line bg-card px-1 font-mono text-xs leading-none text-accent-text',
           'aria-hidden': 'true',
         },
         index ? String(index).slice(-2) : 'P',
@@ -272,7 +272,7 @@ function renderFigure(block, { floated } = {}) {
 function renderCode(block) {
   const lines = block.code.replace(/\n$/, '').split('\n')
   const numbers = lines.map((_, idx) =>
-    h('span', { class: 'block text-right text-blue' }, String(idx + 1).padStart(2, '0')),
+    h('span', { class: 'block text-right text-accent-text' }, String(idx + 1).padStart(2, '0')),
   )
   const codeLines = lines.map((line) =>
     h('code', { class: 'block whitespace-pre text-foreground' }, line === '' ? ' ' : line),
@@ -343,7 +343,7 @@ function renderList(block, { nested = false, compact = false } = {}) {
     {
       class: `${nested ? 'mt-2 space-y-1 pl-5' : compact ? 'my-5 space-y-1.5 pl-5' : 'my-7 space-y-2.5 pl-5'} min-w-0 text-base text-foreground md:text-lg ${compact ? 'leading-[1.625] md:leading-7' : 'leading-8'} ${
         block.ordered ? 'list-decimal' : block.items.some((item) => item.task !== null) ? 'list-none' : 'list-disc'
-      } marker:text-blue-soft`,
+      } marker:text-accent-soft`,
     },
     block.items.map((item) =>
       h('li', { class: `${item.task !== null ? 'pl-0' : 'pl-1'} min-w-0 break-words` }, [
@@ -353,7 +353,7 @@ function renderList(block, { nested = false, compact = false } = {}) {
                 type: 'checkbox',
                 checked: item.task,
                 disabled: true,
-                class: 'mt-2 h-3 w-3 shrink-0 accent-blue',
+                class: 'mt-2 h-3 w-3 shrink-0 accent-[var(--accent-text)]',
               })
             : null,
           h('span', renderInline(item.inlines)),
@@ -365,7 +365,7 @@ function renderList(block, { nested = false, compact = false } = {}) {
 }
 
 function renderHighlight(block) {
-  return h('aside', { class: 'article-callout article-callout-highlight my-8 min-w-0 border border-blue/30 bg-blue/5 p-4' }, [
+  return h('aside', { class: 'article-callout article-callout-highlight my-8 min-w-0 border border-accent/30 bg-accent/5 p-4' }, [
     h('div', { class: CALLOUT_CONTENT_CLASS }, block.blocks.map((child) =>
       child.type === 'linkPreview' ? renderLinkPreview(child, { embedded: true }) : renderBlock(child),
     )),
@@ -417,7 +417,7 @@ function renderLinkPreview(block, { embedded = false } = {}) {
             'span',
             {
               class:
-                'block break-words text-base font-medium leading-snug text-foreground transition-colors group-hover:text-blue sm:truncate',
+                'block break-words text-base font-medium leading-snug text-foreground transition-colors group-hover:text-accent-text sm:truncate',
             },
             title,
           ),
@@ -433,7 +433,7 @@ function renderLinkPreview(block, { embedded = false } = {}) {
               'span',
               {
                 class:
-                  'inline-flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden bg-background font-mono text-xs leading-none text-blue',
+                  'inline-flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden bg-background font-mono text-xs leading-none text-accent-text',
                 'aria-hidden': 'true',
               },
               favicon
@@ -469,7 +469,7 @@ function renderLinkPreview(block, { embedded = false } = {}) {
         'span',
         {
           class:
-            'absolute right-4 top-4 font-mono text-sm text-haze transition-all group-hover:translate-x-1 group-hover:text-blue',
+            'absolute right-4 top-4 font-mono text-sm text-haze transition-all group-hover:translate-x-1 group-hover:text-accent-text',
           'aria-hidden': 'true',
         },
         '↗',
@@ -494,7 +494,7 @@ function renderBlock(block, context = {}) {
               'mb-5 scroll-mt-28 break-words font-sans text-2xl font-semibold leading-tight tracking-tight text-foreground first:mt-0 md:text-3xl ' + (context.compact ? 'mt-12' : 'mt-20'),
           },
           [
-            h('span', { class: 'mr-4 font-mono text-2xl font-semibold leading-none text-blue md:text-3xl' }, sectionNumber),
+            h('span', { class: 'mr-4 font-mono text-2xl font-semibold leading-none text-accent-text md:text-3xl' }, sectionNumber),
             h('span', { class: 'mr-4 font-mono text-2xl font-normal leading-none text-line-strong md:text-3xl' }, '|'),
             h('span', renderInline(normalizedInlines)),
           ],
@@ -718,11 +718,11 @@ export default {
             h('button', {
               id: `${block.id}-toggle`, type: 'button',
               'aria-expanded': expanded, 'aria-controls': `${block.id}-answer`,
-              class: 'flex w-full items-start justify-between gap-5 text-left transition-colors hover:text-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue ' + (this.compact ? 'py-4' : 'py-6'),
+              class: 'flex w-full items-start justify-between gap-5 text-left transition-colors hover:text-accent-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent-text ' + (this.compact ? 'py-4' : 'py-6'),
               onClick: () => this.toggleQuestion(block.id),
             }, [
               h('span', renderInline(block.inlines)),
-              h(ChevronDown, { 'aria-hidden': true, class: 'mt-1 h-5 w-5 shrink-0 text-blue transition-transform motion-reduce:transition-none' + (expanded ? ' rotate-180' : '') }),
+              h(ChevronDown, { 'aria-hidden': true, class: 'mt-1 h-5 w-5 shrink-0 text-accent-text transition-transform motion-reduce:transition-none' + (expanded ? ' rotate-180' : '') }),
             ]),
           ]),
           h('div', {
@@ -746,14 +746,14 @@ export default {
 .article-body {
   --article-marker-default: rgba(249, 213, 68, 0.82);
   --article-marker-gray: rgba(170, 176, 184, 0.55);
-  --article-marker-blue: var(--blue);
+  --article-marker-blue: #0e66c8;
   --article-marker-green: rgba(45, 198, 128, 0.58);
   --article-marker-yellow: rgba(249, 213, 68, 0.82);
   --article-marker-orange: rgba(255, 159, 64, 0.62);
   --article-marker-red: rgba(255, 92, 92, 0.58);
   --article-marker-purple: rgba(162, 118, 255, 0.56);
   --article-marker-pink: rgba(255, 126, 182, 0.56);
-  --article-marker-underline: rgba(14, 102, 200, 0.44);
+  --article-marker-underline: color-mix(in srgb, var(--accent) 44%, transparent);
 }
 
 .article-link {
@@ -771,8 +771,8 @@ export default {
 .article-strong {
   background-image: linear-gradient(
     to right,
-    color-mix(in srgb, var(--blue) 18%, transparent),
-    color-mix(in srgb, var(--blue) 18%, transparent)
+    color-mix(in srgb, var(--accent) 18%, transparent),
+    color-mix(in srgb, var(--accent) 18%, transparent)
   );
   background-position: 0 88%;
   background-repeat: no-repeat;
@@ -782,7 +782,7 @@ export default {
 }
 
 .article-em {
-  color: color-mix(in srgb, var(--foreground) 82%, var(--blue));
+  color: color-mix(in srgb, var(--foreground) 82%, var(--accent-text));
 }
 
 .article-mark {
@@ -815,7 +815,7 @@ export default {
 
 .article-marker-blue {
   background-color: var(--article-marker-blue);
-  color: var(--primary-foreground);
+  color: var(--card);
 }
 
 .article-marker-green {
@@ -858,7 +858,7 @@ export default {
   width: 1.5px;
   height: 100%;
   content: "";
-  background: var(--blue);
+  background: var(--accent);
   transform: scaleY(0.72);
   transform-origin: top;
 }
@@ -868,8 +868,8 @@ export default {
 }
 
 .article-callout-highlight {
-  background: color-mix(in srgb, var(--blue) 5%, var(--background));
-  box-shadow: inset 1px 0 0 var(--blue);
+  background: color-mix(in srgb, var(--accent) 5%, var(--background));
+  box-shadow: inset 1px 0 0 var(--accent);
 }
 
 .article-body :deep(.highlight) {

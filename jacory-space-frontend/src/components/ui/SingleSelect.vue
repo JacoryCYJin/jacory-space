@@ -11,7 +11,7 @@
       :aria-controls="`${selectId}-listbox`"
       :aria-activedescendant="isOpen && activeIndex >= 0 ? `${selectId}-option-${activeIndex}` : undefined"
       :disabled="disabled"
-      class="inline-flex min-w-0 items-center gap-2 font-mono text-xs uppercase transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue disabled:cursor-not-allowed disabled:opacity-50"
+      class="inline-flex min-w-0 items-center gap-2 font-mono text-xs uppercase transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text disabled:cursor-not-allowed disabled:opacity-50"
       :class="variant === 'plain' ? 'w-full justify-between bg-transparent text-haze hover:text-muted-foreground md:w-auto' : 'h-8 border border-line bg-background px-3 tracking-[0.16em] text-muted-foreground hover:border-line-strong hover:text-foreground'"
       @click="isOpen ? close() : open()"
       @keydown="handleKeyDown"
@@ -46,7 +46,7 @@
           @pointermove="!option.disabled && (activeIndex = index)"
           @click="choose(index)"
         >
-          <span class="h-1.5 w-1.5 rounded-full" :class="modelValue === option.value ? 'bg-blue' : 'bg-transparent'" aria-hidden="true" />
+          <span class="h-1.5 w-1.5 rounded-full" :class="modelValue === option.value ? 'bg-accent' : 'bg-transparent'" aria-hidden="true" />
           <span>{{ option.label }}</span>
         </div>
       </div>

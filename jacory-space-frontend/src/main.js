@@ -8,7 +8,6 @@ import App from './App.vue'
 import { routes } from './router'
 import { i18n } from './i18n'
 import { getAllPostMeta } from './lib/blog/index.js'
-import { libraryEntries } from '@library-index'
 
 export const createApp = ViteSSG(
   App,
@@ -18,16 +17,11 @@ export const createApp = ViteSSG(
   },
 )
 
-export async function includedRoutes(paths) {
+export async function includedRoutes() {
   const posts = await getAllPostMeta()
   const publicPosts = posts
     .filter((post) => post.slug !== '999-markdown-parser-fixture')
     .map((post) => `/blog/${post.slug}`)
-  const publicLibraryEntries = libraryEntries.map((entry) => '/library/' + entry.id)
 
-  return [
-    ...paths.filter((path) => !path.includes(':') && !['/media-parser', '/video-parser', '/podcast-parser'].includes(path)),
-    ...publicPosts,
-    ...publicLibraryEntries,
-  ]
+  return ['/blog', ...publicPosts]
 }
