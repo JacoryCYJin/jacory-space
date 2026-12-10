@@ -137,10 +137,7 @@ const footerValueLines = (value, links = []) => value
   .filter((line) => line.label)
 
 const navigationLines = computed(() => [
-  { label: t('nav.tools'), to: '/tools' },
-  { label: t('nav.library'), to: '/library' },
   { label: t('nav.blog'), to: '/blog' },
-  { label: t('nav.about'), to: '/about' },
 ])
 
 const contactLines = computed(() => footerValueLines(t('siteFooter.meta.accentValue'), [
@@ -179,7 +176,7 @@ const contactLines = computed(() => footerValueLines(t('siteFooter.meta.accentVa
 
 .footer-nav-link:hover,
 .footer-contact-link:hover {
-  color: var(--blue-soft);
+  color: var(--accent-soft);
 }
 
 </style>

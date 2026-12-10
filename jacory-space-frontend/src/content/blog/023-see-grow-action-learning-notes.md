@@ -7,7 +7,7 @@ index: "023"
 readTime: "15 MIN"
 collapsibleSection: "问答"
 tags:
-  - "纵横四海 #0e66c8"
+  - "纵横四海 #c2410c"
   - 成长型笔记
   - 知识管理
   - 个人成长

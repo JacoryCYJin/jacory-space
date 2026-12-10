@@ -44,17 +44,17 @@
                       @click="selectTocItem(item.id)"
                       :aria-current="activeId === item.id ? 'location' : undefined"
                       class="group grid min-w-0 grid-cols-[2rem_minmax(0,1fr)] items-start gap-3 text-left transition-colors"
-                      :class="activeId === item.id ? 'text-blue' : 'text-foreground'"
+                      :class="activeId === item.id ? 'text-accent-text' : 'text-foreground'"
                     >
                       <span
                         class="relative mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full font-mono text-xs font-medium leading-none transition-colors"
-                        :class="activeId === item.id ? 'bg-blue text-card' : 'bg-muted text-haze group-hover:text-blue'"
+                        :class="activeId === item.id ? 'bg-accent-text text-card' : 'bg-muted text-haze group-hover:text-accent-text'"
                       >
                         {{ item.number }}
                       </span>
                       <span
                         class="min-w-0 break-words pt-0.5 text-xs font-medium leading-normal transition-colors"
-                        :class="activeId === item.id ? 'text-blue' : 'text-muted-foreground group-hover:text-foreground'"
+                        :class="activeId === item.id ? 'text-accent-text' : 'text-muted-foreground group-hover:text-foreground'"
                       >
                         {{ item.text }}
                       </span>
@@ -66,7 +66,7 @@
 
             <article class="min-w-0 lg:order-2">
               <header class="max-w-[54rem] border-b border-line pb-6">
-                <div data-post-enter class="font-mono text-xs font-medium leading-[1.2] tracking-[0.16em] text-blue">
+                <div data-post-enter class="font-mono text-xs font-medium leading-[1.2] tracking-[0.16em] text-accent-text">
                   {{ breadcrumbLabel }}
                 </div>
                 <h1
@@ -126,7 +126,7 @@
                   <span class="block break-words font-mono text-xs font-medium uppercase leading-[1.2] tracking-[0.18em] text-haze">
                     {{ t('blog.post.previousEntry') }}
                   </span>
-                  <span class="mt-1 block font-mono text-xs text-blue">№ {{ post.prev.index }}</span>
+                  <span class="mt-1 block font-mono text-xs text-accent-text">№ {{ post.prev.index }}</span>
                   <span
                     class="mt-1 block break-words text-sm leading-snug text-muted-foreground transition-colors group-hover:text-foreground"
                   >
@@ -143,7 +143,7 @@
                   <span class="block break-words font-mono text-xs font-medium uppercase leading-[1.2] tracking-[0.18em] text-haze">
                     {{ t('blog.post.nextEntry') }}
                   </span>
-                  <span class="mt-1 block font-mono text-xs text-blue">№ {{ post.next.index }}</span>
+                  <span class="mt-1 block font-mono text-xs text-accent-text">№ {{ post.next.index }}</span>
                   <span
                     class="mt-1 block break-words text-sm leading-snug text-muted-foreground transition-colors group-hover:text-foreground"
                   >
@@ -166,11 +166,11 @@
           {{ t('blog.post.notFoundBadge') }}
         </span>
         <h1 class="mt-6 font-sans text-4xl font-medium tracking-tight text-foreground">
-          {{ t('blog.post.notFoundTitle') }}<span class="text-blue">.</span>
+          {{ t('blog.post.notFoundTitle') }}<span class="text-accent-text">.</span>
         </h1>
         <RouterLink
           to="/blog"
-          class="mt-8 inline-flex items-center gap-2 font-mono text-xs tracking-[0.14em] text-foreground transition-colors hover:text-blue"
+          class="mt-8 inline-flex items-center gap-2 font-mono text-xs tracking-[0.14em] text-foreground transition-colors hover:text-accent-text"
         >
           <span>←</span> {{ t('blog.post.backToFieldNotes') }}
         </RouterLink>

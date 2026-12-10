@@ -4,16 +4,16 @@
       class="relative flex h-16 items-center justify-between px-5 transition-colors duration-500 md:px-8"
       :class="scrolled ? 'border-b border-line bg-background backdrop-blur-md' : 'border-b border-transparent bg-background md:bg-transparent'"
     >
-      <router-link to="/" class="group flex items-center gap-3" @click="mobileMenuOpen = false">
+      <router-link to="/blog" class="group flex items-center gap-3" @click="mobileMenuOpen = false">
         <img :src="jacoryLogo" alt="" class="h-6 w-6 shrink-0 object-contain" />
-        <span class="font-mono text-sm font-medium tracking-[0.14em] text-foreground transition-colors group-hover:text-blue">
+        <span class="font-mono text-sm font-medium tracking-[0.14em] text-foreground transition-colors group-hover:text-accent-text">
           Jacory Space
         </span>
-        <span class="tech hidden text-xs sm:inline">Personal OS / v.02</span>
+        <span class="tech hidden text-xs sm:inline">Personal OS / v.03</span>
       </router-link>
 
       <nav
-        :aria-label="route.name === 'Home' ? 'Primary' : t('interface.nav.primary')"
+        :aria-label="t('interface.nav.primary')"
         class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-10 md:flex"
       >
         <router-link
@@ -25,7 +25,7 @@
         >
           <span
             class="font-mono text-[11px] tracking-[0.14em] transition-colors duration-300"
-            :class="isActive(link.to) ? 'text-blue' : 'text-muted-foreground opacity-60'"
+            :class="isActive(link.to) ? 'text-accent-text' : 'text-muted-foreground opacity-60'"
           >
             {{ link.index }}
           </span>
@@ -37,7 +37,7 @@
               {{ link.label }}
             </span>
             <span
-              class="absolute -bottom-1 left-0 h-px bg-blue transition-all duration-300 ease-out"
+              class="absolute -bottom-1 left-0 h-px bg-accent transition-all duration-300 ease-out"
               :class="isActive(link.to) ? 'w-full' : 'w-0 group-hover:w-full'"
             />
           </span>
@@ -78,7 +78,7 @@
 
       <div class="absolute inset-x-0 bottom-0 h-px bg-transparent">
         <div
-          class="h-px origin-left bg-blue transition-transform duration-150 ease-out"
+          class="h-px origin-left bg-accent transition-transform duration-150 ease-out"
           :style="{ transform: `scaleX(${scrollProgress})` }"
         />
       </div>
@@ -88,7 +88,7 @@
       class="overflow-hidden border-b border-line bg-background backdrop-blur-md transition-[max-height,opacity] duration-500 ease-out md:hidden"
       :class="mobileMenuOpen ? 'max-h-[32rem] opacity-100' : 'max-h-0 opacity-0'"
     >
-      <nav :aria-label="route.name === 'Home' ? 'Mobile' : t('interface.nav.mobile')" class="flex flex-col px-5 py-2 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+      <nav :aria-label="t('interface.nav.mobile')" class="flex flex-col px-5 py-2 pb-[calc(1rem+env(safe-area-inset-bottom))]">
         <router-link
           v-for="link in navLinks"
           :key="link.to"
@@ -100,7 +100,7 @@
           <span class="flex items-baseline gap-3">
             <span
               class="font-mono text-[11px] tracking-[0.14em]"
-              :class="isActive(link.to) ? 'text-blue' : 'text-muted-foreground opacity-60'"
+              :class="isActive(link.to) ? 'text-accent-text' : 'text-muted-foreground opacity-60'"
             >
               {{ link.index }}
             </span>
@@ -113,11 +113,11 @@
           </span>
           <span
             class="h-px transition-all"
-            :class="isActive(link.to) ? 'w-8 bg-blue' : 'w-4 bg-line-strong'"
+            :class="isActive(link.to) ? 'w-8 bg-accent' : 'w-4 bg-line-strong'"
           />
         </router-link>
         <div class="flex items-center justify-between py-4">
-          <span class="tech text-xs">{{ route.name === 'Home' ? 'Locale' : t('interface.nav.locale') }}</span>
+          <span class="tech text-xs">{{ t('interface.nav.locale') }}</span>
           <LanguageSwitcher />
         </div>
       </nav>
@@ -139,14 +139,10 @@ const route = useRoute()
 const { t, locale } = useI18n()
 
 const navLinks = computed(() => [
-  { to: '/', index: '00', label: t('nav.home') },
-  { to: '/tools', index: '01', label: t('nav.tools') },
-  { to: '/library', index: '02', label: t('nav.library') },
   { to: '/blog', index: '03', label: t('nav.blog') },
-  { to: '/about', index: '04', label: t('nav.about') },
 ])
 
-const isActive = (path) => (path === '/' ? route.path === '/' : route.path.startsWith(path))
+const isActive = (path) => route.path.startsWith(path)
 const isLatinLocale = computed(() => locale.value.startsWith('en'))
 const mobileMenuLabel = computed(() => t(mobileMenuOpen.value ? 'nav.menu.close' : 'nav.menu.open'))
 
